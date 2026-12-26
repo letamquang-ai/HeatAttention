@@ -1,8 +1,4 @@
-"""Heat kernel attention bias for the transformers Longformer.
-
-`w` below is the one-sided window (your old `attention_window`), which is half of
-the transformers `attention_window`. Written against transformers 5.27.
-"""
+"""Heat kernel attention bias for the transformers Longformer."""
 import math
 
 import torch
