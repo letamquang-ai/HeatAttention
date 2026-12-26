@@ -110,10 +110,7 @@ class HeatKernelSelfAttention(LongformerSelfAttention):
         return heat.clamp_min(torch.finfo(heat.dtype).tiny).log()[None]
 
     def global_heat(self, is_global: torch.Tensor) -> torch.Tensor:
-        """Log heat kernel of the complete graph from each global token, shape (1, heads, m, N).
-
-        Like your version, assumes global tokens are at the same positions in every sample.
-        """
+        """Log heat kernel of the complete graph from each global token, shape (1, heads, m, N)."""
         N = is_global.size(1)
         m = int(is_global.sum(dim=1).max())
         global_positions = torch.full((m,), -1, dtype=torch.long, device=is_global.device)
