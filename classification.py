@@ -91,6 +91,7 @@ class LongformerClassifier(pl.LightningModule):
         name = "FacebookAI/roberta-large" if hp.use_roberta else hp.model_name
         self.model = AutoModel.from_pretrained(name, **kwargs)
         self.model.config.use_cache = False
+        self.model.activation_checkpointing_enable()
         self.model.train()
         if len(self.tokenizer) > self.model.config.vocab_size:
             self.model.resize_token_embeddings(len(self.tokenizer))
